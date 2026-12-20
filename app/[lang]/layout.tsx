@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getDictionary, isLocale, locales } from "@/content";
 import { absoluteUrl, site } from "@/site.config";
 import { LanguageSwitcher } from "../components/language-switcher";
+import { LocalDate } from "../components/local-date";
 import "../globals.css";
 
 // This is the root layout: every route lives under /[lang], so <html> and
@@ -71,7 +72,10 @@ export default async function LocaleLayout({
           <Link href={`/${lang}`} className="handle">
             @{site.handle}
           </Link>
-          <LanguageSwitcher current={lang} />
+          <div className="header-right">
+            <LocalDate locale={lang} />
+            <LanguageSwitcher current={lang} />
+          </div>
         </header>
         <main>{children}</main>
         <footer className="site-footer">

@@ -50,11 +50,24 @@ a:hover {
 
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
   margin-bottom: 2.5rem;
   font-size: 0.875rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.local-date {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
 }
 
 .site-header .handle {
