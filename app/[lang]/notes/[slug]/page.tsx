@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, locales } from "@/content";
+import { absoluteUrl } from "@/site.config";
 
 export const dynamicParams = false;
 
@@ -20,7 +21,19 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
 
   const note = getDictionary(lang).notes.find((item) => item.slug === slug);
-  return note ? { title: note.title } : {};
+  if (!note) return {};
+
+  return {
+    title: note.title,
+    alternates: {
+      canonical: absoluteUrl(`/${lang}/notes/${slug}/`),
+      languages: {
+        en: absoluteUrl(`/en/notes/${slug}/`),
+        id: absoluteUrl(`/id/notes/${slug}/`),
+      },
+    },
+    openGraph: { title: note.title, url: absoluteUrl(`/${lang}/notes/${slug}/`) },
+  };
 }
 
 export default async function NotePage({
@@ -41,8 +54,8 @@ export default async function NotePage({
         {dict.back}
       </Link>
       <h1>{note.title}</h1>
-      {note.paragraphs.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+      {note.paragraphs.map((paragraph, index) => (
+        <p key={index}>{paragraph}</p>
       ))}
     </article>
   );

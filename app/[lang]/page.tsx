@@ -17,8 +17,8 @@ export default async function Home({
   return (
     <article>
       <div className="bio">
-        {dict.bio.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {dict.bio.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
         ))}
       </div>
 

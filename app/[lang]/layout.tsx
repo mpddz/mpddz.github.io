@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDictionary, isLocale, locales } from "@/content";
-import { site } from "@/site.config";
+import { absoluteUrl, site } from "@/site.config";
 import { LanguageSwitcher } from "../components/language-switcher";
 import "../globals.css";
 
+// This is the root layout: every route lives under /[lang], so <html> and
+// <body> are rendered here with the locale-specific `lang` attribute.
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -24,12 +26,16 @@ export async function generateMetadata({
       template: `%s · ${site.name}`,
     },
     description: getDictionary(lang).metaDescription,
+    alternates: {
+      canonical: absoluteUrl(`/${lang}/`),
+      languages: { en: absoluteUrl("/en/"), id: absoluteUrl("/id/") },
+    },
     openGraph: {
       title: site.name,
       description: getDictionary(lang).metaDescription,
-      url: `/${lang}`,
+      url: absoluteUrl(`/${lang}/`),
       siteName: site.name,
-      locale: lang,
+      locale: lang === "id" ? "id_ID" : "en_US",
       type: "website",
     },
   };
