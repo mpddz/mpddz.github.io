@@ -25,5 +25,12 @@ export function LocalDate({ locale }: { locale: Locale }) {
     year: "numeric",
   }).format(now);
 
-  return <time className="local-date">{formatted}</time>;
+  return (
+    <>
+      <span className="header-sep" aria-hidden="true">
+        ·
+      </span>
+      <time className="local-date">{formatted}</time>
+    </>
+  );
 }

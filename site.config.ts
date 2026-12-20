@@ -1,6 +1,6 @@
 export const site = {
-  name: "M Rizal Rifa'i",
-  handle: "mrizalrifa.i",
+  name: "mpdd",
+  handle: "mpdd",
   email: "mrizxlrifxi@gmail.com",
   url: "https://8888pai.github.io",
   socials: [

@@ -73,8 +73,8 @@ export default async function LocaleLayout({
             @{site.handle}
           </Link>
           <div className="header-right">
-            <LocalDate locale={lang} />
             <LanguageSwitcher current={lang} />
+            <LocalDate locale={lang} />
           </div>
         </header>
         <main>{children}</main>

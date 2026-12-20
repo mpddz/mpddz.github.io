@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { locales } from "@/content/locales";
@@ -10,27 +11,28 @@ export function LanguageSwitcher({ current }: { current: string }) {
 
   return (
     <span className="lang-switch" role="group" aria-label="Language">
-      {locales.map((locale) =>
-        locale === current ? (
-          <span
-            key={locale}
-            className="current"
-            aria-current="true"
-            lang={locale}
-          >
-            {locale.toUpperCase()}
-          </span>
-        ) : (
-          <Link
-            key={locale}
-            href={`/${locale}${rest ? `/${rest}` : ""}`}
-            hrefLang={locale}
-            lang={locale}
-          >
-            {locale.toUpperCase()}
-          </Link>
-        ),
-      )}
+      {locales.map((locale, index) => (
+        <Fragment key={locale}>
+          {index > 0 && <span aria-hidden="true">/</span>}
+          {locale === current ? (
+            <span
+              className="current"
+              aria-current="true"
+              lang={locale}
+            >
+              {locale}
+            </span>
+          ) : (
+            <Link
+              href={`/${locale}${rest ? `/${rest}` : ""}`}
+              hrefLang={locale}
+              lang={locale}
+            >
+              {locale}
+            </Link>
+          )}
+        </Fragment>
+      ))}
     </span>
   );
 }
