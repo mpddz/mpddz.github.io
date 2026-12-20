@@ -1,10 +1,10 @@
 export const site = {
   name: "mpdd",
-  handle: "mpdd",
+  handle: "mpddz",
   email: "mrizxlrifxi@gmail.com",
-  url: "https://8888pai.github.io",
+  url: "https://mpddz.github.io",
   socials: [
-    { label: "GitHub", href: "https://github.com/8888pai" },
+    { label: "GitHub", href: "https://github.com/mpddz" },
     { label: "Instagram", href: "https://instagram.com/mrizalrifa.i" },
   ],
 };
